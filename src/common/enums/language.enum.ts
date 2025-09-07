@@ -1,0 +1,16 @@
+export enum Language {
+    DE = "DE",
+    EN = "EN",
+    FR = "FR",
+    ES = "ES",
+    CZ = "CZ",
+    I = "I",
+    CHN = "CHN",
+    JP = "JP",
+    RU = "RU",
+    PL = "PL",
+    UA = "UA",
+    NL = "NL",
+    PT = "PT",
+    TR = "TR",
+}

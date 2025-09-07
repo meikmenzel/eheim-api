@@ -1,1 +1,1 @@
-export * from "./eheim-client"
+export * from "./eheim-client/eheim-client"

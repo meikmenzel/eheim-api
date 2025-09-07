@@ -1,4 +1,7 @@
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from "axios"
+import { EheimApiError } from "./exceptions"
+import { validateMacAdress } from "./validator"
+import { EheimClientConfig } from "../eheim-client/eheim-client-config"
 
 export interface Auth {
     username: string
@@ -7,18 +10,6 @@ export interface Auth {
 
 export interface HttpConfig {
     basePath: string
-}
-
-class EheimApiError extends Error {
-    status?: number
-    data?: unknown
-
-    constructor(message: string, status?: number, data?: unknown) {
-        super(message)
-        this.name = "ApiError"
-        this.status = status
-        this.data = data
-    }
 }
 
 export default class HttpClient {
@@ -30,22 +21,29 @@ export default class HttpClient {
         basePath: "/api",
     }
 
-    constructor(baseURL: string, auth: Auth, config?: HttpConfig) {
-        if (config) {
-            this.httpConfig = config
-        }
+    constructor(eheimClientConfig: EheimClientConfig) {
+        this.httpConfig = eheimClientConfig.config ?? this.httpConfig
 
         this.client = axios.create({
-            baseURL: "http://" + baseURL + this.httpConfig.basePath,
+            baseURL:
+                "http://" + eheimClientConfig.ip + this.httpConfig.basePath, // TODO: Make protocol configurable
+            timeout: 5000, // TODO: Make configurable
+            headers: {
+                "Content-Type": "application/json",
+            },
         })
 
         this.axiosRequestConfig = {
-            auth,
+            auth: eheimClientConfig.auth,
         }
     }
 
     async get<T>(path: string, params?: { [key: string]: any }): Promise<T> {
         console.log(`GET: ${this.client.getUri()}${path}`) // TODO: Better logging
+
+        if (params?.to) {
+            validateMacAdress(params.to)
+        }
 
         try {
             const response = await this.client.get<T>(path, {
@@ -61,6 +59,10 @@ export default class HttpClient {
     async post<T>(path: string, data?: { [key: string]: any }): Promise<T> {
         console.log(`POST: ${this.client.getUri()}${path}`)
         console.log(`Body: ${JSON.stringify(data)}`)
+
+        if (data?.to) {
+            validateMacAdress(data.to)
+        }
 
         try {
             const response = await this.client.post<T>(

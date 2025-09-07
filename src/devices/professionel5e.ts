@@ -140,78 +140,24 @@ export default class Professionel5e extends BaseService {
     }
 
     /**
-     * Sets the frequency of the Filter 350.
+     * Sets the frequency of the Filter
      *
      * @param mac The MAC address of the device that the message is intended
      *   for.
-     * @param frequency Frequency in Hz (35 - 72). Refer to
+     * @param frequency Frequency in Hz (35 - 80). Refer to
      *   {@link https://api.eheimdigital.com/docs/eheim_digital_api/professionel-5-emanual-mode}
      */
-    async setManualFrequencyForFilter350ByFrequency(
+    async setManualFrequencyByFrequency(
         mac: string,
+        filterModel: FilterModel,
         frequency: number,
     ): Promise<void> {
-        if (!this.filter350Frequencies.includes(frequency)) {
-            throw new Error(`Wrong frequency: ${frequency}`)
-        }
-
-        await this.setFrequency(mac, frequency * 100)
-    }
-
-    /**
-     * Sets the frequency of the Filter 450.
-     *
-     * @param mac The MAC address of the device that the message is intended
-     *   for.
-     * @param frequency Frequency in Hz (35 - 76, depending on the model). Refer
-     *   to
-     *   {@link https://api.eheimdigital.com/docs/eheim_digital_api/professionel-5-emanual-mode}
-     */
-    async setManualFrequencyForFilter450ByFrequency(
-        mac: string,
-        frequency: number,
-    ): Promise<void> {
-        if (!this.filter450Frequencies.includes(frequency)) {
-            throw new Error(`Wrong frequency: ${frequency}`)
-        }
-
-        await this.setFrequency(mac, frequency * 100)
-    }
-
-    /**
-     * Sets the frequency of the Filter 450.
-     *
-     * @param mac The MAC address of the device that the message is intended
-     *   for.
-     * @param frequency Frequency in Hz (35 - 80, depending on the model). Refer
-     *   to
-     *   {@link https://api.eheimdigital.com/docs/eheim_digital_api/professionel-5-emanual-mode}
-     */
-    async setManualFrequencyForFilter600tByFrequency(
-        mac: string,
-        frequency: number,
-    ): Promise<void> {
-        if (!this.filter600tFrequencies.includes(frequency)) {
-            throw new Error(`Wrong frequency: ${frequency}`)
-        }
-
-        await this.setFrequency(mac, frequency * 100)
-    }
-
-    /**
-     * Sets the frequency of the Filter 450.
-     *
-     * @param mac The MAC address of the device that the message is intended
-     *   for.
-     * @param frequency Frequency in Hz (35 - 80, depending on the model). Refer
-     *   to
-     *   {@link https://api.eheimdigital.com/docs/eheim_digital_api/professionel-5-emanual-mode}
-     */
-    async setManualFrequencyForFilter700ByFrequency(
-        mac: string,
-        frequency: number,
-    ): Promise<void> {
-        if (!this.filter700frequencies.includes(frequency)) {
+        if (
+            (filterModel === FilterModel.FILTER_350 && !this.filter350Frequencies.includes(frequency)) ||
+            (filterModel === FilterModel.FILTER_450 && !this.filter450Frequencies.includes(frequency)) ||
+            (filterModel === FilterModel.FILTER_600T && !this.filter600tFrequencies.includes(frequency)) ||
+            (filterModel === FilterModel.FILTER_700 && !this.filter700frequencies.includes(frequency))
+        ) {
             throw new Error(`Wrong frequency: ${frequency}`)
         }
 

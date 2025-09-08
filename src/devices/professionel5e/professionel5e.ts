@@ -64,7 +64,7 @@ export default class Professionel5e extends BaseService {
         this.changeState(mac, newState)
 
         return {
-            status: filter.filterActive == 1 ? PowerState.OFF : PowerState.ON,
+            status: newState,
         }
     }
 

@@ -1,24 +1,18 @@
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from "axios"
-import { EheimApiError } from "./exceptions"
-import { validateMacAdress } from "./validator"
-import { EheimClientConfig } from "../eheim-client/eheim-client-config"
-
-export interface Auth {
-    username: string
-    password: string
-}
-
-export interface HttpConfig {
-    basePath: string
-}
+import { EheimApiError } from "../exceptions"
+import { validateMacAdress } from "../validator"
+import { EheimClientConfig } from "../../eheim-client/eheim-client-config"
+import { IHttpConfig } from "./interfaces/http-config.interface"
 
 export default class HttpClient {
     private client: AxiosInstance
 
     private axiosRequestConfig: AxiosRequestConfig
 
-    private httpConfig: HttpConfig = {
+    private httpConfig: IHttpConfig = {
         basePath: "/api",
+        protocol: "http",
+        timeout: 5000,
     }
 
     constructor(eheimClientConfig: EheimClientConfig) {
@@ -26,8 +20,11 @@ export default class HttpClient {
 
         this.client = axios.create({
             baseURL:
-                "http://" + eheimClientConfig.ip + this.httpConfig.basePath, // TODO: Make protocol configurable
-            timeout: 5000, // TODO: Make configurable
+                this.httpConfig.protocol +
+                "://" +
+                eheimClientConfig.ip +
+                this.httpConfig.basePath,
+            timeout: this.httpConfig.timeout,
             headers: {
                 "Content-Type": "application/json",
             },

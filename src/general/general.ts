@@ -6,21 +6,6 @@ import { IDeviceUpdateResponse } from "./interfaces/device-update-response.inter
 
 export default class General extends BaseService {
     /**
-     * This endpoint provides detailed information about the device, including:
-     * Device Name Software version Whether an update is available Timezone and
-     * other important details...
-     *
-     * @param mac - Mac adress of the device
-     * @returns Device configuration {@link IDeviceConfigResponse}
-     * @throws {ApiError}
-     */
-    async getDeviceConfig(mac: string): Promise<IDeviceConfigResponse> {
-        return await this.httpClient.get<IDeviceConfigResponse>("/userdata", {
-            to: mac,
-        })
-    }
-
-    /**
      * This provides a list of all device MAC and IP addresses that are
      * connected to the master system. Each entry corresponds to a unique
      * device, identified by its MAC and IP address, allowing you to see all
@@ -30,8 +15,23 @@ export default class General extends BaseService {
      * @returns List of all devices {@link IDeviceListResponse}
      * @throws {ApiError}
      */
-    async getDeviceList(): Promise<IDeviceListResponse> {
+    async getDevices(): Promise<IDeviceListResponse> {
         return await this.httpClient.get<IDeviceListResponse>("/devicelist")
+    }
+
+    /**
+     * This endpoint provides detailed information about the device,
+     * including: Device Name Software version Whether an update is
+     * available Timezone and other important details...
+     *
+     * @param mac - Mac adress of the device
+     * @returns Device configuration {@link IDeviceConfigResponse}
+     * @throws {ApiError}
+     */
+    async getDeviceConfig(mac: string): Promise<IDeviceConfigResponse> {
+        return await this.httpClient.get<IDeviceConfigResponse>("/userdata", {
+            to: mac,
+        })
     }
 
     /**

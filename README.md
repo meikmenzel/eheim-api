@@ -35,10 +35,10 @@ npm install XXX // TODO: package name
 import { EheimClient } from "eheim-api"
 
 const client = new EheimClient({
-    ip: "192.168.1.100",
+    ip: "192.168.1.100", // Ip address of your EHEIM device
     auth: {
-        username: "api",
-        password: "admin",
+        username: "api", // Default username: api
+        password: "admin", // Default password: admin
     },
 })
 
@@ -50,14 +50,10 @@ console.log(status)
 
 // TODO: Create and link documentation
 
----
-
 ## License
 
 MIT License © 2025 Meik Menzel
 
----
-
-## Disclaimer:
+## Disclaimer
 
 EHEIM is a registered trademark of EHEIM GmbH & Co. KG. This project is not affiliated with, endorsed by, or supported by EHEIM GmbH & Co. KG. All product and company names are trademarks™ or registered® trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
